@@ -3758,3 +3758,23 @@ body {
     line-height: 1.75;
   }
 }
+
+/* Prevent sticky navbar from covering section headings */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+section[id] {
+  scroll-margin-top: 0px;
+}
+
+@media (max-width: 850px) {
+  html {
+    scroll-padding-top: 60px;
+  }
+
+  section[id] {
+    scroll-margin-top: 90px;
+  }
+}

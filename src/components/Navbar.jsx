@@ -70,9 +70,18 @@ function Navbar() {
   return (
     <header className="navbar">
       <div className="nav-container">
-        <a href="#home" className="nav-logo" onClick={closeMenu} aria-label="Benjamin Agbong home">
-          BA<span>.</span>
-        </a>
+        <a
+            href="#home"
+            className="nav-logo"
+            onClick={closeMenu}
+            aria-label="Benjamin Agbong home"
+          >
+            <img
+              src="/favicon-master.png"
+              alt="Benjamin Agbong Logo"
+              className="nav-logo-image"
+            />
+          </a>
 
         <button
           type="button"
