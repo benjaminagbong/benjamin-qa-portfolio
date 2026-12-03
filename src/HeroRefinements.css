@@ -1,0 +1,192 @@
+/* Hero refinements: preserve the approved design while improving hierarchy and responsive order. */
+
+/* Desktop: give the portrait more attention and keep the test console compact. */
+.hero-console {
+  width: min(260px, 42%) !important;
+  right: -8px !important;
+  bottom: 24px !important;
+  transform: scale(0.88) !important;
+  transform-origin: bottom right !important;
+}
+
+@media (max-width: 1200px) and (min-width: 901px) {
+  .hero-console {
+    width: 250px !important;
+    right: -6px !important;
+    bottom: 18px !important;
+    transform: scale(0.84) !important;
+  }
+}
+
+/* Tablet and mobile: flatten the text wrapper so the visual can sit before expertise. */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 30px !important;
+  }
+
+  .hero-content {
+    display: contents !important;
+  }
+
+  .hero-content > .hero-status { order: 1 !important; }
+  .hero-content > .hero-label { order: 2 !important; }
+  .hero-content > h1 { order: 3 !important; }
+  .hero-content > h2 { order: 4 !important; }
+  .hero-content > .hero-description { order: 5 !important; }
+  .hero-content > .hero-buttons { order: 6 !important; }
+  .hero > .hero-visual { order: 7 !important; }
+  .hero-content > .hero-expertise { order: 8 !important; }
+
+  .hero-content > .hero-status,
+  .hero-content > .hero-label,
+  .hero-content > h1,
+  .hero-content > h2,
+  .hero-content > .hero-description,
+  .hero-content > .hero-buttons,
+  .hero-content > .hero-expertise,
+  .hero > .hero-visual {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .hero-visual {
+    height: 520px !important;
+    margin: 0 auto !important;
+  }
+
+  .hero-console {
+    width: 250px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    transform: scale(0.82) !important;
+    transform-origin: bottom right !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    width: calc(100% - 40px) !important;
+    padding: 38px 0 64px !important;
+    gap: 24px !important;
+  }
+
+  .hero-status {
+    margin-bottom: 4px !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+  }
+
+  .hero-label {
+    margin-bottom: 0 !important;
+    font-size: 0.68rem !important;
+    letter-spacing: 1.5px !important;
+  }
+
+  .hero h1 {
+    margin-bottom: 4px !important;
+    font-size: clamp(3.05rem, 13vw, 4.2rem) !important;
+    line-height: 0.98 !important;
+  }
+
+  .hero h2 {
+    margin-bottom: 0 !important;
+    font-size: clamp(1.35rem, 5.5vw, 1.65rem) !important;
+    line-height: 1.28 !important;
+  }
+
+  .hero-description {
+    margin-bottom: 0 !important;
+    font-size: 0.92rem !important;
+    line-height: 1.7 !important;
+  }
+
+  .hero-buttons {
+    margin-bottom: 0 !important;
+    gap: 8px !important;
+  }
+
+  .hero-buttons .primary-button {
+    flex: 1 1 auto !important;
+  }
+
+  .hero-buttons .secondary-button {
+    flex: 0 1 auto !important;
+  }
+
+  .hero-visual {
+    height: 390px !important;
+    margin-top: 2px !important;
+  }
+
+  .hero-profile-image {
+    border-radius: 18px !important;
+  }
+
+  .hero-profile-image img {
+    object-position: center 18% !important;
+  }
+
+  .hero-console {
+    width: 245px !important;
+    right: 5px !important;
+    bottom: -10px !important;
+    transform: scale(0.78) !important;
+    transform-origin: bottom right !important;
+  }
+
+  /* Keep the console readable without letting it dominate the portrait. */
+  .hero-console .console-metrics,
+  .hero-console .code-preview {
+    display: none !important;
+  }
+
+  .hero-console .console-body {
+    padding: 13px !important;
+  }
+
+  .hero-console .test-item:nth-child(n + 4) {
+    display: none !important;
+  }
+
+  .hero-expertise {
+    margin-top: 0 !important;
+    padding-top: 18px !important;
+  }
+
+  .hero-expertise > span {
+    margin-bottom: 11px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero {
+    width: calc(100% - 32px) !important;
+    gap: 21px !important;
+  }
+
+  .hero-visual {
+    height: 355px !important;
+  }
+
+  .hero-console {
+    width: 230px !important;
+    right: 3px !important;
+    bottom: -8px !important;
+    transform: scale(0.74) !important;
+  }
+
+  .hero-buttons .primary-button,
+  .hero-buttons .secondary-button {
+    padding: 11px 12px !important;
+    font-size: 0.82rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-console {
+    transition: none !important;
+  }
+}
